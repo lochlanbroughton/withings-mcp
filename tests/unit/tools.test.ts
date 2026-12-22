@@ -4,8 +4,8 @@ import { callTool, rpc } from "../helpers/mcp.ts";
 import { addDays } from "../../src/lib/dates.ts";
 import { group } from "../helpers/groups.ts";
 
-const T0 = Date.UTC(2026, 11, 20, 1, 0, 0); // 12:00 in Sydney on 2026-12-20
-const TZ = "Australia/Sydney";
+const T0 = Date.UTC(2026, 11, 20, 17, 0, 0); // 12:00 in New York on 2026-12-20
+const TZ = "America/New_York";
 const TODAY = "2026-12-20";
 
 beforeEach(() => {

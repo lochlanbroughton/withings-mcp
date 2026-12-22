@@ -6,8 +6,8 @@ import { summarize, toDays, toEntries } from "../../src/withings/normalize/body.
 import { FakeVault, fakeWithings } from "../helpers/fakes.ts";
 import { group } from "../helpers/groups.ts";
 
-const T0 = Date.UTC(2026, 11, 20, 12, 0, 0); // 2026-12-20, Sydney is UTC+11
-const TZ = "Australia/Sydney";
+const T0 = Date.UTC(2026, 11, 20, 12, 0, 0); // 07:00 on 2026-12-20 in New York (UTC-5)
+const TZ = "America/New_York";
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -60,9 +60,9 @@ describe("measure decoding and dates", () => {
   });
 
   it("finds local midnight across a DST zone", () => {
-    expect(new Date(startOfDayEpoch("2026-12-20", TZ) * 1000).toISOString()).toBe("2026-12-19T13:00:00.000Z");
-    expect(new Date(startOfDayEpoch("2026-06-20", TZ) * 1000).toISOString()).toBe("2026-06-19T14:00:00.000Z");
-    expect(localDate(Date.UTC(2026, 11, 19, 13, 30) / 1000, TZ)).toBe("2026-12-20");
+    expect(new Date(startOfDayEpoch("2026-12-20", TZ) * 1000).toISOString()).toBe("2026-12-20T05:00:00.000Z");
+    expect(new Date(startOfDayEpoch("2026-06-20", TZ) * 1000).toISOString()).toBe("2026-06-20T04:00:00.000Z");
+    expect(localDate(Date.UTC(2026, 11, 20, 4, 30) / 1000, TZ)).toBe("2026-12-19");
   });
 
   it("never caches recent data for less than 10 minutes", () => {
@@ -130,7 +130,7 @@ describe("body composition normalisation", () => {
       group(4, "2026-12-05", 80, { fat: 19.5, muscle: 60.2, water: 45.1, bone: 3.2 }),
     ];
     const entries = toEntries(groups, TZ);
-    expect(entries[0]!.timestamp).toBe("2026-12-01T07:00:00+11:00");
+    expect(entries[0]!.timestamp).toBe("2026-12-01T07:00:00-05:00");
     const days = toDays(entries);
     expect(days.map((d) => d.date)).toEqual(["2026-12-01", "2026-12-02", "2026-12-05"]);
     expect(days[1]).toMatchObject({ weigh_ins: 2, weight_kg: 80.6, fat_ratio_pct: 20 });

@@ -1,6 +1,6 @@
 import { startOfDayEpoch } from "../../src/withings/service.ts";
 
-const TZ = "Australia/Sydney";
+const TZ = "America/New_York";
 
 /** A Body+ weigh-in group at local 07:00 on `date`. */
 export function group(grpid: number, date: string, weight: number, extra: Partial<Record<"fat" | "muscle" | "water" | "bone", number>> = {}) {

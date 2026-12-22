@@ -7,8 +7,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": { "enabled": true },
   "kv_namespaces": [
-    // Personal deployment (account "Personal projects"). For your own: npx wrangler kv namespace create OAUTH_KV
-    { "binding": "OAUTH_KV", "id": "ed9edd72e67d4f00a58dc96412c5e526" }
+    // No id: on the first deploy wrangler creates the namespace; later deploys reuse the one already bound to the Worker.
+    { "binding": "OAUTH_KV" }
   ],
   "durable_objects": {
     "bindings": [{ "name": "WITHINGS_VAULT", "class_name": "WithingsVault" }]

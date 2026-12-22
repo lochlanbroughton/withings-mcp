@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? "playwright");
 const [app = "body", theme = "light", source = "dev", out = `/tmp/shots/${app}-${theme}.png`] = process.argv.slice(2);
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 820, height: 1200 }, timezoneId: "Australia/Sydney", locale: "en-AU" });
+const p = await b.newPage({ viewport: { width: 820, height: 1200 }, timezoneId: "America/New_York", locale: "en-US" });
 const errs = [];
 p.on("console", (m) => (m.type() === "error" || m.type() === "warning") && errs.push(`[host ${m.type()}] ${m.text()}`));
 p.on("pageerror", (e) => errs.push(`[host pageerror] ${e.message}`));

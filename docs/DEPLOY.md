@@ -12,9 +12,10 @@ A single-user Worker on your own Cloudflare account. Allow about 20 minutes.
 
 ```bash
 npm ci
-npx wrangler kv namespace create OAUTH_KV   # paste the id into wrangler.jsonc
 npm run build:apps                           # MCP Apps bundle → apps/dist (npm run deploy does this too)
 ```
+
+The `OAUTH_KV` namespace has no id in `wrangler.jsonc`. The first `wrangler deploy` creates it, and later deploys reuse the namespace already bound to the Worker.
 
 For a custom domain, add a `routes` entry to `wrangler.jsonc` and set the `PUBLIC_URL` var to that origin. Without it, OAuth metadata and the Withings callback use the request's origin.
 

@@ -34,8 +34,8 @@ async function load() {
     hostContext: {
       theme: dark ? "dark" : "light",
       displayMode: "inline",
-      locale: "en-AU",
-      timeZone: "Australia/Sydney",
+      locale: "en-US",
+      timeZone: "America/New_York",
       toolInfo: { tool: { name: tool, inputSchema: { type: "object" } } },
       containerDimensions: { maxHeight: 2000, width: frame.clientWidth },
     },
