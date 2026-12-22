@@ -1,0 +1,16 @@
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? "playwright");
+const [app = "body", theme = "light", source = "dev", out = `/tmp/shots/${app}-${theme}.png`] = process.argv.slice(2);
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 820, height: 1200 }, timezoneId: "Australia/Sydney", locale: "en-AU" });
+const errs = [];
+p.on("console", (m) => (m.type() === "error" || m.type() === "warning") && errs.push(`[host ${m.type()}] ${m.text()}`));
+p.on("pageerror", (e) => errs.push(`[host pageerror] ${e.message}`));
+p.on("frameattached", () => {});
+await p.goto(`http://localhost:5199/harness/index.html?app=${app}&theme=${theme}&source=${source}`);
+await p.waitForFunction(() => window.__ready === true, null, { timeout: 15000 }).catch(() => errs.push("never ready"));
+await p.waitForTimeout(1500);
+for (const f of p.frames()) if (f !== p.mainFrame()) f.page().on("console", () => {});
+await p.locator("#frame").screenshot({ path: out });
+console.log(JSON.stringify({ log: await p.evaluate(() => window.__hostLog), errs }, null, 1));
+await b.close();

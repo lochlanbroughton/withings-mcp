@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "withings-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // global_fetch_strictly_public: required by OAuthProvider for Client ID Metadata Documents (CIMD).
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "kv_namespaces": [
+    // Personal deployment (account "Personal projects"). For your own: npx wrangler kv namespace create OAUTH_KV
+    { "binding": "OAUTH_KV", "id": "ed9edd72e67d4f00a58dc96412c5e526" }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "WITHINGS_VAULT", "class_name": "WithingsVault" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WithingsVault"] }],
+  // MCP Apps bundles (built by `npm run build:apps` into apps/dist). The Worker runs first for every path.
+  "assets": { "directory": "./apps/dist", "binding": "ASSETS", "run_worker_first": true },
+  "ratelimits": [
+    { "name": "AUTH_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "MCP_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "triggers": { "crons": ["0 6 * * *"] },
+  "vars": {
+    "ALLOWED_ORIGINS": "",
+    // Optional: the public origin, used to build the Withings callback URL (defaults to the request origin).
+    "PUBLIC_URL": ""
+  }
+  // Secrets (wrangler secret put …): OWNER_PASSWORD_HASH, OWNER_TOTP_SECRET, VAULT_ENC_KEY, COOKIE_SIGNING_KEY
+}
