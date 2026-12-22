@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Withings MCP Apps harness</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 16px; background: #f0f0f0; }
+      body.dark { background: #0f0f0f; color: #eee; }
+      header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+      iframe { width: 100%; max-width: 760px; border: 1px solid #ccc; border-radius: 8px; background: transparent; display: block; height: 400px; }
+      #log { font: 12px ui-monospace, monospace; white-space: pre-wrap; max-height: 200px; overflow: auto; max-width: 760px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <label>App <select id="app"><option>body</option></select></label>
+      <label>Source <select id="source"><option value="dev">dev (live reload)</option><option value="dist">dist (built bundle)</option></select></label>
+      <label><input type="checkbox" id="dark" /> Dark</label>
+      <label>Width <input type="range" id="width" min="320" max="760" value="760" /></label>
+    </header>
+    <iframe id="frame" title="App under test" sandbox="allow-scripts allow-same-origin"></iframe>
+    <h3>Host log</h3>
+    <div id="log"></div>
+    <script type="module" src="./host.ts"></script>
+  </body>
+</html>

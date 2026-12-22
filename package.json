@@ -1,0 +1,38 @@
+{
+  "name": "withings-mcp",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.4.2",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/web": "0.1.0-beta.25",
+    "agents": "0.36.0",
+    "uplot": "1.6.32",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261209.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "jsdom": "31.2.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
+  },
+  "scripts": {
+    "setup:secrets": "tsx scripts/setup-secrets.ts",
+    "dev": "wrangler dev",
+    "deploy": "npm run build:apps && wrangler deploy",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/tsconfig.json",
+    "test": "vitest run",
+    "build:apps": "tsx apps/build.ts",
+    "dev:apps": "vite apps --config apps/vite.config.ts"
+  }
+}

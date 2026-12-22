@@ -1,0 +1,7 @@
+# Local dev secrets for `wrangler dev` (copy to .dev.vars). Generate real values with `npm run setup:secrets`.
+OWNER_PASSWORD_HASH=
+OWNER_TOTP_SECRET=
+VAULT_ENC_KEY=
+COOKIE_SIGNING_KEY=
+# Optional: public origin for the Withings callback URL (defaults to the request origin, e.g. http://localhost:8787).
+PUBLIC_URL=
