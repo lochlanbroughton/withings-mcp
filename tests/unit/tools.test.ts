@@ -94,6 +94,20 @@ describe("tools", () => {
     expect(r2.structuredContent.totals).toMatchObject({ days_with_data: 1, avg_steps: 4321 });
   });
 
+  it("withings_activity_daily_get treats 0 steps and 0 distance as no step data", async () => {
+    const activity = [
+      { date: addDays(TODAY, -1), steps: 0, distance: 0, elevation: 3, hr_average: 70, is_tracker: false },
+      { date: TODAY, steps: 5000, distance: 3500, is_tracker: false },
+    ];
+    const r = await callTool(testDeps(withings({ activity })), "withings_activity_daily_get", {});
+    const s = r.structuredContent;
+    expect(s.days[0]).toMatchObject({ steps: null, distance_m: null, floors: 3, hr_avg_bpm: 70 });
+    expect(s.totals).toMatchObject({ days_with_data: 1, avg_steps: 5000 });
+    expect(s.notes.join(" ")).toMatch(/No step data on 1 of 2 days/);
+    const o = await callTool(testDeps(withings({ activity: [activity[0]] })), "withings_overview");
+    expect(o.structuredContent.steps).toBeNull();
+  });
+
   it("withings_overview combines body, goal, devices and flags", async () => {
     const r = await callTool(testDeps(withings()), "withings_overview");
     const s = r.structuredContent;
@@ -102,6 +116,18 @@ describe("tools", () => {
     expect(s.body.latest.weight_kg).toBeCloseTo(80.05, 2);
     expect(s.steps).toBeNull();
     expect(s.flags).toContain("Body+ battery is low.");
+    expect(s.latest_weigh_in.date).toBe(TODAY);
+  });
+
+  it("withings_overview still shows the latest weigh-in when it is older than 30 days", async () => {
+    const groups = [group(1, addDays(TODAY, -100), 75, { fat: 20 }), group(2, addDays(TODAY, -90), 74.5, { fat: 19.5 })];
+    const s = (await callTool(testDeps(withings({ groups })), "withings_overview")).structuredContent;
+    expect(s.body).toBeNull();
+    expect(s.latest_weigh_in).toMatchObject({ date: addDays(TODAY, -90), weight_kg: 74.5, fat_ratio_pct: 19.5 });
+    expect(s.days_since_last_weigh_in).toBe(90);
+    expect(s.goal.weight_kg).toBe(78);
+    expect(s.goal.to_go_kg).not.toBeNull();
+    expect(s.flags).toContain("No weigh-in for 90 days.");
   });
 
   it("withings_devices_get and withings_goals_get", async () => {
