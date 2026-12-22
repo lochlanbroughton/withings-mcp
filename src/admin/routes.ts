@@ -7,6 +7,7 @@ import type { Env } from "../env.ts";
 import { verifyOwner } from "../auth/authorize.ts";
 import { ADMIN_COOKIE, clearCookie, issueAdminSession, issueCsrf, readAdminSession, sameOrigin, verifyCsrf } from "../auth/cookies.ts";
 import { errorPage, htmlResponse } from "../auth/consent.html.ts";
+import { AUTHORIZE_URL } from "../withings/client.ts";
 import { clientIp, lockoutRemainingMs, rateLimitOk, recordLoginFailure, recordLoginSuccess } from "../auth/ratelimit.ts";
 import { vaultFor, type VaultStub } from "../vault/WithingsVault.ts";
 import { callbackUrl, errorCode, startConnect } from "./connect.ts";
@@ -37,7 +38,8 @@ export async function handleAdmin(request: Request, env: Env, vault: VaultStub =
     const status = await vault.status();
     return htmlResponse(
       dashboardPage(status, { csrf: csrf.token, msg, code: url.searchParams.get("code"), sessionExp: session.exp, callbackUrl: callbackUrl(request, env) }),
-      { headers },
+      // The Connect form POSTs here and is redirected to Withings; CSP form-action also governs that redirect.
+      { headers, formOrigins: [new URL(AUTHORIZE_URL).origin] },
     );
   }
 

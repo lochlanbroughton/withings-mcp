@@ -152,7 +152,9 @@ describe("/admin", () => {
     await s.login();
     await s.get();
     await s.post("/admin/client", { clientId: CLIENT_ID, clientSecret: CLIENT_SECRET });
-    await s.get();
+    const { res: dash } = await s.get();
+    // Browsers apply CSP form-action to the redirect after the Connect POST, so Withings must be allowed.
+    expect(dash.headers.get("Content-Security-Policy")).toContain("form-action 'self' https://account.withings.com;");
     const r = await s.post("/admin/withings/connect");
     const loc = new URL(r.headers.get("Location")!);
     expect(loc.origin).toBe("https://account.withings.com");
