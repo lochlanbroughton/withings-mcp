@@ -63,14 +63,14 @@ export function body(input: BodyCompInput = {}): BodyCompResult {
   return {
     start_date: start,
     end_date: end,
-    time_zone: "Australia/Sydney",
+    time_zone: "America/New_York",
     days,
     summary: last
       ? {
           entries: days.length,
           latest: {
             date: last.date,
-            timestamp: `${last.date}T07:12:00+11:00`,
+            timestamp: `${last.date}T07:12:00-05:00`,
             weight_kg: last.weight_kg,
             trend_weight_kg: last.trend_weight_kg,
             fat_ratio_pct: last.fat_ratio_pct,
